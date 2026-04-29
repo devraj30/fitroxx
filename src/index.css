@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-narrow: "Arial Narrow", sans-serif;
+  
+  --color-brand: #B8FF00;          /* electric lime */
+  --color-cyan: #00F5FF;           /* electric cyan accent */
+  --color-plasma: #FF3DFF;         /* magenta for alerts/danger */
+  --color-bg-dark: #070709;        /* slightly cooler black */
+  --color-bg-header: #0A0A0C;
+  --color-bg-card: #0F0F12;
+  --color-border-subtle: rgba(184,255,0,0.06);
+}
+
+@layer base {
+  body {
+    @apply bg-bg-dark text-[#E0E0E0] font-sans antialiased overflow-hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-narrow font-black uppercase tracking-tighter;
+    text-shadow: 0 0 30px rgba(184,255,0,0.25), 0 0 60px rgba(184,255,0,0.08);
+  }
+}
+
+.industrial-grid {
+  background-color: #070709;
+  background-image:
+    linear-gradient(rgba(184,255,0,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184,255,0,0.025) 1px, transparent 1px),
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(184,255,0,0.08), transparent);
+  background-size: 40px 40px, 40px 40px, 100% 100%;
+}
+
+.scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.04) 2px,
+    rgba(0, 0, 0, 0.04) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+  animation: scanroll 12s linear infinite;
+}
+
+@keyframes scanroll {
+  from { background-position: 0 0; }
+  to { background-position: 0 100vh; }
+}
+
+.hud-card {
+  position: relative;
+}
+.hud-card::before, .hud-card::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #B8FF00;
+  border-style: solid;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+.hud-card::before {
+  top: 8px; left: 8px;
+  border-width: 2px 0 0 2px;
+}
+.hud-card::after {
+  bottom: 8px; right: 8px;
+  border-width: 0 2px 2px 0;
+}
+.hud-card:hover::before, .hud-card:hover::after {
+  opacity: 1;
+}
+
+.glow-brand {
+  box-shadow: 0 0 20px rgba(184, 255, 0, 0.15);
+}
+.glow-cyan { box-shadow: 0 0 20px rgba(0,245,255,0.2); }
+.glow-plasma { box-shadow: 0 0 20px rgba(255,61,255,0.2); }
+.border-glow-brand { box-shadow: 0 0 0 1px rgba(184,255,0,0.4), 0 0 20px rgba(184,255,0,0.15); }
+
+.btn-slide {
+  position: relative;
+  overflow: hidden;
+}
+.btn-slide::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: rgba(184,255,0,0.1);
+  transition: left 0.25s ease;
+}
+.btn-slide:hover::before {
+  left: 0;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #0F0F12 25%, #1a1a1f 50%, #0F0F12 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes borderPulse {
+  0% { border-left-color: transparent; }
+  50% { border-left-color: #B8FF00; box-shadow: -3px 0 12px rgba(184,255,0,0.4); }
+  100% { border-left-color: #B8FF00; }
+}
+.nav-active-animate {
+  animation: borderPulse 0.4s ease forwards;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.card-gradient {
+  background: linear-gradient(145deg, rgba(20,20,20,1) 0%, rgba(15,15,15,1) 100%);
+}
